@@ -1,6 +1,19 @@
-[Robbepop/modular-bitfield](https://github.com/Robbepop/modular-bitfield)
-[zhp-rs/bitfield (github.com)](https://github.com/zhp-rs/bitfield)
-在C中是这样使用的
+---
+title: Rust位域库modular-bitfield
+aliases: [rust位域库, modular-bitfield]
+tags: [rust, 学习笔记]
+created: 2026-03-19
+---
+
+# Rust 位域库
+
+相关仓库：
+
+- [Robbepop/modular-bitfield](https://github.com/Robbepop/modular-bitfield)
+- [zhp-rs/bitfield (github.com)](https://github.com/zhp-rs/bitfield)
+
+在C中是这样使用的：
+
 ```c
 #include <stdio.h>
 
@@ -26,13 +39,16 @@ int main(int argc, char const *argv[])
 	return 0;
 }
 ```
+
 结果：
-```log
+
+```text
 { a1: 1, a2: 3, a5: 9, b1: 1, b2: 0, b6: 45, s: 4386 }
 int: 0x1122b54f
 ```
 
-rust中的实现
+## Rust 中的实现
+
 ```rust
 use modular_bitfield::prelude::*;
 
@@ -71,8 +87,10 @@ fn main() {
     println!("{:?}", di);
 }
 ```
+
 结果：
-```log
+
+```text
 Pa { a1: 1, a2: 3, a5: 9, b1: true, b2: false, b6: 45, s: 4386 }
 0b10001001000101011010101001111, 0x1122b54f
 0b1011010101001111, 0xb54f

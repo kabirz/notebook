@@ -1,5 +1,10 @@
+---
+title: html打开camera
+tags: [html, camera, webcam]
+created: 2024-01-15
+---
 
-#camera #webcam
+# html打开camera
 
 ```html
 <!DOCTYPE html>

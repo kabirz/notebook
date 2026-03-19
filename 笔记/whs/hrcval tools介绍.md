@@ -1,3 +1,11 @@
+---
+title: HRCVAL Tools介绍
+tags: [hrcval, 性能测试, 覆盖率]
+created: 2026-03-19
+---
+
+# HRCVAL Tools介绍
+
 ## BullseyeCoverage
 BullseyeCoverage是一个统计代码覆盖率的库，非开源需付费
 

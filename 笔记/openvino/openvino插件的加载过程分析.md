@@ -1,3 +1,11 @@
+---
+title: openvino插件的加载过程分析
+tags: [openvino, 插件加载, backend]
+created: 2024-01-01
+---
+
+# OpenVINO插件的加载过程分析
+
 ## 设备插件有三种方法
 ### 1. 在core实例化时不指定xml参数则加载编译时生成的插件库
 
@@ -12,7 +20,7 @@ inline const std::map<Key, Value> get_compiled_plugins_registry() {
 ```
 这段code会在编译的时候由cmake自动生成
 调用流程[code](https://github.com/openvinotoolkit/openvino/blob/master/src/inference/src/cpp/core.cpp#L68)
-```CPP
+```cpp
 Core::Core(const std::string& xml_config_file) {
     _impl = std::make_shared<Impl>();
 
@@ -54,6 +62,7 @@ xml示例如下
 `register_plugins_in_registry`     -> `pugixml::parse_xml`
                              -> `register_plugin_in_registry_unsafe`
 ### 3. 调用 core的register_plugin方法
+
 ```cpp
 void Core::register_plugin(const std::string& plugin, const std::string& device_name, const ov::AnyMap& properties) {
 	OV_CORE_CALL_STATEMENT(_impl->register_plugin(plugin, device_name, properties););
@@ -78,6 +87,7 @@ void Core::register_plugins(const std::string& xml_config_file) {
  }
 ```
 在这里如果创建插件需要使用`OV_DEFINE_PLUGIN_CREATE_FUNCTION`宏
+
 ```cpp
 #define OV_DEFINE_PLUGIN_CREATE_FUNCTION(PluginType, version, ...) \
     OPENVINO_PLUGIN_API void OV_CREATE_PLUGIN(::std::shared_ptr<::ov::IPlugin>& plugin) noexcept(false); \

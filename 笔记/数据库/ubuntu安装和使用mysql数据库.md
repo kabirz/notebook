@@ -1,4 +1,10 @@
-# 安装
+---
+title: Ubuntu安装和使用MySQL数据库
+tags: [mysql, ubuntu, 数据库]
+created: 2026-03-19
+---
+
+# Ubuntu安装和使用MySQL数据库
 ```shell
 sudo apt install mysql-server mysql-client
 ```

@@ -1,3 +1,11 @@
+---
+title: x86通过ACPI注册硬件设备流程
+tags: [kernel]
+created: 2026-03-19
+---
+
+# x86通过ACPI注册硬件设备流程
+
 加载acpi模块时执行`acpi_init`，代码在`drivers/acpi/bus.c`
 ```c
 static int __init acpi_init(void)

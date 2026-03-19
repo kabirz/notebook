@@ -1,8 +1,22 @@
+---
+title: Linux 设备驱动 (device_driver)
+aliases: [driver_register, device_driver]
+tags: [kernel, driver_base, 驱动]
+created: 2026-03-19
+---
 
-源文件在：drivers/base/driver.c
-提供了一些驱动的方法供其他驱动调用
+# Linux 设备驱动 (device_driver)
+
+源文件在：`drivers/base/driver.c`
+
+提供了一些驱动的方法供其他驱动调用。
+
 ## 迭代处理
-查看驱动下的每一设备并执行`fn`操作
+
+> 相关笔记：[[base]] | [[bus]] | [[class]] | [[device]]
+
+查看驱动下的每一设备并执行 `fn` 操作：
+
 ```c
 int driver_for_each_device(struct device_driver *drv, struct device *start,
 			   void *data, int (*fn)(struct device *, void *))
@@ -20,6 +34,7 @@ int driver_for_each_device(struct device_driver *drv, struct device *start,
 ```
 
 ## 查找并匹配设备
+
 ```c
 struct device *driver_find_device(struct device_driver *drv,
 				  struct device *start, const void *data,
@@ -37,7 +52,8 @@ struct device *driver_find_device(struct device_driver *drv,
 }
 ```
 
-## driver属性(组)创建销毁
+## driver 属性(组)创建销毁
+
 ```c
 int driver_create_file(struct device_driver *drv, const struct driver_attribute *attr)
 {
@@ -68,6 +84,7 @@ void driver_remove_groups(struct device_driver *drv, const struct attribute_grou
 ```
 
 ## 驱动注册/注销
+
 ```c
 int driver_register(struct device_driver *drv)
 {
@@ -80,10 +97,11 @@ int driver_register(struct device_driver *drv)
 
 	return ret;
 }
-void driver_unregister(struct device_driver *drv)；
+void driver_unregister(struct device_driver *drv);
 ```
 
 ## 找到驱动
+
 ```c
 struct device_driver *driver_find(const char *name, struct bus_type *bus)
 {
@@ -98,4 +116,8 @@ struct device_driver *driver_find(const char *name, struct bus_type *bus)
 	}
 	return NULL;
 }
+
+---
+
+> 相关笔记：[[base]] | [[bus]] | [[class]] | [[device]]
 ```

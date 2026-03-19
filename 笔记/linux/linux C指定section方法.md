@@ -1,9 +1,20 @@
-获取user端链接脚本方法(out.lds)
-  ```Shell
-  ld --verbose >out.lds
-  ```
-  
-源码（section.c)：有section
+---
+title: linux C指定section方法
+aliases: [section, 链接脚本, linker script]
+tags: [linux, C语言, 链接]
+created: 2026-03-19
+---
+
+# linux C指定section方法
+
+## 获取user端链接脚本方法
+
+```shell
+ld --verbose > out.lds
+```
+
+## 源码（section.c）
+
 ```c
 #include <stdio.h>
 
@@ -30,22 +41,25 @@ int main(int argc, char **argv)
 }
 ```
 
-out.lds上在.data里面加上seciton ss
+## 修改链接脚本
 
-  ```Shell
-  148   .data           :
-  149   {
-  150     *(.data .data.* .gnu.linkonce.d.*)
-  151     *(SORT(.ss.*)) # 加入这一行
-  152     SORT(CONSTRUCTORS)
-  153   }
-  ```
-  
+out.lds上在.data里面加上section ss
 
-**编译** (gcc section.c -o section -Wl,-T out.lds)和**执行**
+```shell
+  .data           :
+  {
+    *(.data .data.* .gnu.linkonce.d.*)
+    *(SORT(.ss.*)) # 加入这一行
+    SORT(CONSTRUCTORS)
+  }
+```
 
-  ```Shell
-❯  ./section
+## 编译和执行
+
+编译: `gcc section.c -o section -Wl,-T out.lds`
+
+```shell
+./section
 item: 0x55b4857ff010, 100
 item: 0x55b4857ff014, 200
 item: 0x55b4857ff018, 300
@@ -53,5 +67,6 @@ start: 0x55b4857ff010, 100
 end: 0x55b4857ff01c
 ```
 
+## 相关链接
 
-
+[[linux动态库加载]] [[文件读写]]

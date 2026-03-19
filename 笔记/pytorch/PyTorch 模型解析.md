@@ -1,3 +1,9 @@
+---
+title: PyTorch模型解析
+tags: [pytorch, 模型, .pth]
+created: 2026-03-19
+---
+
 [【Pytorch】一文详细介绍 pth格式 文件_pth文件-CSDN博客](https://blog.csdn.net/qq_41813454/article/details/136930806)
 [PyTorch | 保存和加载模型 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/82038049)
 [Pytorch保存和加载模型(load和load_state_dict)_pytorch load-CSDN博客](https://blog.csdn.net/leviopku/article/details/123925804)

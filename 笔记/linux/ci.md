@@ -1,21 +1,26 @@
-#jenkins
+---
+title: CI
+aliases: [jenkins, ci, 持续集成]
+tags: [linux, ci, jenkins]
+created: 2026-03-19
+---
+
+# CI
+
+## Jenkins
+
 [Jenkins 用户手册](https://www.jenkins.io/zh/doc/)
-```
-```
+
 ```diff
 commit 77200ced08a699cc156844f007ceeeef46d714bd
 
 Author: kabirz <jxwazxzhp@126.com>
 
-Date:   Thu Jan 25 14:37:46 2024 +0800
+Date:   Thu Jan 25 14:37:46 2024 +0800
 
-  
+    update chat
 
-    update chat
-
-    Signed-off-by: kabirz <jxwazxzhp@126.com>
-
-  
+    Signed-off-by: kabirz <jxwazxzhp@126.com>
 
 diff --git a/chat/chat_full.py b/chat/chat_full.py
 
@@ -45,15 +50,15 @@ index 0000000..c2beb23
 
 +if not st.session_state.get('zhipu_key'):
 
-+    zhipu_key = st.text_input("请输入智谱的api key")
++    zhipu_key = st.text_input("请输入智谱的api key")
 
-+    if st.button('确定'):
++    if st.button('确定'):
 
-+        st.session_state['zhipu_key'] = zhipu_key
++        st.session_state['zhipu_key'] = zhipu_key
 
-+        st.rerun()
++        st.rerun()
 
-+    st.stop()
++    st.stop()
 
 +
 
@@ -65,17 +70,15 @@ index 0000000..c2beb23
 
 +def show_tokens(id: st = st.empty()):
 
-+    return id.markdown('''**Tokens**:
++    return id.markdown('''**Tokens**:
 
 +| prompts | completions | totals |
 
-+|   ----  |     ----    |  ----  |
++|   ----  |     ----    |  ----  |
 
-+|   {pts} |     {cts}   |  {tts} |
++|   {pts} |     {cts}   |  {tts} |
 
 +'''.format(**st.session_state['tokens']))
-
-+
 
 +
 
@@ -83,19 +86,19 @@ index 0000000..c2beb23
 
 +with st.sidebar:
 
-+    model = st.selectbox('请选择模型', ['glm-4', 'glm-3-turbo', '绘画'])
++    model = st.selectbox('请选择模型', ['glm-4', 'glm-3-turbo', '绘画'])
 
-+    history_len = st.number_input("历史对话轮数：", 0, 20, 4)
++    history_len = st.number_input("历史对话轮数：", 0, 20, 4)
 
-+    chatbox.use_chat_name(model)
++    chatbox.use_chat_name(model)
 
-+    if model != '绘画':
++    if model != '绘画':
 
-+        with st.container():
++        with st.container():
 
-+            token = st.empty()
++            token = st.empty()
 
-+            token = show_tokens(token)
++            token = show_tokens(token)
 
 +
 
@@ -107,63 +110,63 @@ index 0000000..c2beb23
 
 +if prompt := st.chat_input("请输入您要问的问题"):
 
-+    client = zhipuai.ZhipuAI(api_key=st.session_state.get('zhipu_key'))
++    client = zhipuai.ZhipuAI(api_key=st.session_state.get('zhipu_key'))
 
-+    messages = []
++    messages = []
 
-+    chatbox.user_say(prompt)
++    chatbox.user_say(prompt)
 
-+    if model in ('glm-4', 'glm-3-turbo'):
++    if model in ('glm-4', 'glm-3-turbo'):
 
-+        for his in chatbox.history[-history_len*2:]:
++        for his in chatbox.history[-history_len*2:]:
 
-+            messages.append({'role': his['role'], 'content': his['elements'][0].content})
++            messages.append({'role': his['role'], 'content': his['elements'][0].content})
 
-+        chatbox.ai_say('正在思考...')
++        chatbox.ai_say('正在思考...')
 
-+        response = client.chat.completions.create(model=model, messages=messages, stream=True)
++        response = client.chat.completions.create(model=model, messages=messages, stream=True)
 
-+        text = ''
++        text = ''
 
-+        for chunk in response:
++        for chunk in response:
 
-+            text += chunk.choices[0].delta.content
++            text += chunk.choices[0].delta.content
 
-+            if chunk.usage:
++            if chunk.usage:
 
-+                st.session_state['tokens']['pts'] += chunk.usage.prompt_tokens
++                st.session_state['tokens']['pts'] += chunk.usage.prompt_tokens
 
-+                st.session_state['tokens']['cts'] += chunk.usage.completion_tokens
++                st.session_state['tokens']['cts'] += chunk.usage.completion_tokens
 
-+                st.session_state['tokens']['tts'] += chunk.usage.total_tokens
++                st.session_state['tokens']['tts'] += chunk.usage.total_tokens
 
-+                show_tokens(token)
++                show_tokens(token)
 
-+            chatbox.update_msg(text)
++            chatbox.update_msg(text)
 
-+        chatbox.update_msg(text, streaming=False)
++        chatbox.update_msg(text, streaming=False)
 
-+    elif model == '绘画':
++    elif model == '绘画':
 
-+        chatbox.ai_say('正在绘画中...')
++        chatbox.ai_say('正在绘画中...')
 
-+        try:
++        try:
 
-+            response = client.images.generations(model='cogview-3', prompt=prompt)
++            response = client.images.generations(model='cogview-3', prompt=prompt)
 
-+            if response.data:
++            if response.data:
 
-+                chatbox.update_msg(Image(response.data[0].url), streaming=False)
++                chatbox.update_msg(Image(response.data[0].url), streaming=False)
 
-+            else:
++            else:
 
-+                chatbox.update_msg('绘画生成失败', streaming=False)
++                chatbox.update_msg('绘画生成失败', streaming=False)
 
-+        except zhipuai.core._errors.APIRequestFailedError as e:
++        except zhipuai.core._errors.APIRequestFailedError as e:
 
-+            out = eval(e.response.text)
++            out = eval(e.response.text)
 
-+            chatbox.update_msg(out['error']['message'], streaming=False)
++            chatbox.update_msg(out['error']['message'], streaming=False)
 
 diff --git a/chat/chat_input_key.py b/chat/chat_input_key.py
 
@@ -185,41 +188,41 @@ index b437509..0ecb7ee
 
 @@ -1,7 +1,6 @@
 
- import streamlit as st
+ import streamlit as st
 
- from streamlit_chatbox import ChatBox
+ from streamlit_chatbox import ChatBox
 
- from zhipuai import ZhipuAI
+ from zhipuai import ZhipuAI
 
 -import os
 
- st.set_page_config('AI聊天室', '🤖')
+ st.set_page_config('AI聊天室', '🤖')
 
 @@ -19,7 +18,7 @@ st.session_state.setdefault('tokens', {'pts': 0, 'cts': 0, 'tts': 0})
 
- with st.sidebar:
+ with st.sidebar:
 
-     with st.container():
+     with st.container():
 
--        st.markdown('''**Tokens**:  
+-        st.markdown('''**Tokens**:  
 
-+        st.markdown('''**Tokens**:
++        st.markdown('''**Tokens**:
 
- |   promts | completions | totals |
+ |   promts | completions | totals |
 
- |    ----  |     ----    | ----   |
+ |    ----  |     ----    | ----   |
 
- |    {pts} |     {cts}   |  {tts} |
+ |    {pts} |     {cts}   |  {tts} |
 
 @@ -44,4 +43,3 @@ if prompt := st.chat_input("请输入您要问的问题"):
 
-             st.session_state['tokens']['tts'] += chunk.usage.total_tokens
+             st.session_state['tokens']['tts'] += chunk.usage.total_tokens
 
-         chatbox.update_msg(text)
+         chatbox.update_msg(text)
 
-     chatbox.update_msg(text, streaming=False)
+     chatbox.update_msg(text, streaming=False)
 
--        
+-        
 
 diff --git a/chat/chat_request.py b/chat/chat_request.py
 
@@ -255,39 +258,39 @@ index 0000000..1ba53d0
 
 +def generate_token(apikey: str, exp_seconds: int):
 
-+    try:
++    try:
 
-+        id, secret = apikey.split(".")
++        id, secret = apikey.split(".")
 
-+    except Exception as e:
++    except Exception as e:
 
-+        raise Exception("invalid apikey", e)
-
-+
-
-+    payload = {
-
-+        "api_key": id,
-
-+        "exp": int(round(time.time() * 1000)) + exp_seconds * 1000,
-
-+        "timestamp": int(round(time.time() * 1000)),
-
-+    }
++        raise Exception("invalid apikey", e)
 
 +
 
-+    return jwt.encode(
++    payload = {
 
-+        payload,
++        "api_key": id,
 
-+        secret,
++        "exp": int(round(time.time() * 1000)) + exp_seconds * 1000,
 
-+        algorithm="HS256",
++        "timestamp": int(round(time.time() * 1000)),
 
-+        headers={"alg": "HS256", "sign_type": "SIGN"},
++    }
 
-+    )
++
+
++    return jwt.encode(
+
++        payload,
+
++        secret,
+
++        algorithm="HS256",
+
++        headers={"alg": "HS256", "sign_type": "SIGN"},
+
++    )
 
 +
 
@@ -295,13 +298,13 @@ index 0000000..1ba53d0
 
 +def show_tokens(id: st = st.empty()):
 
-+    return id.markdown('''**Tokens**:
++    return id.markdown('''**Tokens**:
 
 +| prompts | completions | totals |
 
-+|   ----  |     ----    |  ----  |
++|   ----  |     ----    |  ----  |
 
-+|   {pts} |     {cts}   |  {tts} |
++|   {pts} |     {cts}   |  {tts} |
 
 +'''.format(**st.session_state['tokens']))
 
@@ -311,15 +314,15 @@ index 0000000..1ba53d0
 
 +if not st.session_state.get('zhipu_key'):
 
-+    zhipu_key = st.text_input("请输入智谱的api key")
++    zhipu_key = st.text_input("请输入智谱的api key")
 
-+    if st.button('确定'):
++    if st.button('确定'):
 
-+        st.session_state['zhipu_key'] = zhipu_key
++        st.session_state['zhipu_key'] = zhipu_key
 
-+        st.rerun()
++        st.rerun()
 
-+    st.stop()
++    st.stop()
 
 +
 
@@ -331,17 +334,17 @@ index 0000000..1ba53d0
 
 +with st.sidebar:
 
-+    model = st.selectbox('请选择模型', ['glm-4', 'glm-3-turbo'])
++    model = st.selectbox('请选择模型', ['glm-4', 'glm-3-turbo'])
 
-+    history_len = st.number_input("历史对话轮数：", 0, 20, 4)
++    history_len = st.number_input("历史对话轮数：", 0, 20, 4)
 
-+    chatbox.use_chat_name(model)
++    chatbox.use_chat_name(model)
 
-+    with st.container():
++    with st.container():
 
-+        token = st.empty()
++        token = st.empty()
 
-+        token = show_tokens(token)
++        token = show_tokens(token)
 
 +
 
@@ -355,11 +358,11 @@ index 0000000..1ba53d0
 
 +headers = {
 
-+    "Accept": "application/json",
++    "Accept": "application/json",
 
-+    "Content-Type": "application/json; charset=UTF-8",
++    "Content-Type": "application/json; charset=UTF-8",
 
-+    "Authorization": generate_token(st.session_state['zhipu_key'], 120)
++    "Authorization": generate_token(st.session_state['zhipu_key'], 120)
 
 +}
 
@@ -369,49 +372,49 @@ index 0000000..1ba53d0
 
 +if prompt := st.chat_input('请输入您要问的问题'):
 
-+    chatbox.user_say(prompt)
++    chatbox.user_say(prompt)
 
-+    for his in chatbox.history[-history_len*2:]:
++    for his in chatbox.history[-history_len*2:]:
 
-+        messages.append({'role': his['role'], 'content': his['elements'][0].content})
++        messages.append({'role': his['role'], 'content': his['elements'][0].content})
 
-+    data = {'model': 'glm-4', 'messages': messages, 'stream': True}
++    data = {'model': 'glm-4', 'messages': messages, 'stream': True}
 
-+    chatbox.ai_say('正在思考...')
++    chatbox.ai_say('正在思考...')
 
-+    response = requests.post(url, json=data, headers=headers, stream=True)
++    response = requests.post(url, json=data, headers=headers, stream=True)
 
-+    text = ''
++    text = ''
 
-+    for chunk in response.iter_lines():
++    for chunk in response.iter_lines():
 
-+        data_str = chunk.decode()
++        data_str = chunk.decode()
 
-+        if len(data_str) > 20:
++        if len(data_str) > 20:
 
-+            data_dict = json.loads(data_str[6:])
++            data_dict = json.loads(data_str[6:])
 
-+            buf = data_dict['choices'][0]['delta']['content']
++            buf = data_dict['choices'][0]['delta']['content']
 
-+            text += buf
++            text += buf
 
-+            if data_dict.get('usage'):
++            if data_dict.get('usage'):
 
-+                usage = data_dict.get('usage')
++                usage = data_dict.get('usage')
 
-+                st.session_state['tokens']['pts'] += usage['prompt_tokens']
++                st.session_state['tokens']['pts'] += usage['prompt_tokens']
 
-+                st.session_state['tokens']['cts'] += usage['completion_tokens']
++                st.session_state['tokens']['cts'] += usage['completion_tokens']
 
-+                st.session_state['tokens']['tts'] += usage['total_tokens']
++                st.session_state['tokens']['tts'] += usage['total_tokens']
 
-+                show_tokens(token)
++                show_tokens(token)
 
-+                chatbox.update_msg(text, streaming=False)
++                chatbox.update_msg(text, streaming=False)
 
-+            else:
++            else:
 
-+                chatbox.update_msg(text)
++                chatbox.update_msg(text)
 
 diff --git a/chat/chat_tokens.py b/chat/chat_tokens.py
 
@@ -423,17 +426,21 @@ index 5ba6fd0..af0ae67 100644
 
 @@ -14,7 +14,7 @@ st.session_state.setdefault('tokens', {'pts': 0, 'cts': 0, 'tts': 0})
 
- with st.sidebar:
+ with st.sidebar:
 
-     with st.container():
+     with st.container():
 
--        st.markdown('''**Tokens**:  
+-        st.markdown('''**Tokens**:  
 
-+        st.markdown('''**Tokens**:
++        st.markdown('''**Tokens**:
 
- |   promts | completions | totals |
+ |   promts | completions | totals |
 
- |    ----  |     ----    | ----   |
+ |    ----  |     ----    | ----   |
 
- |    {pts} |     {cts}   |  {tts} |
+ |    {pts} |     {cts}   |  {tts} |
 ```
+
+## 相关链接
+
+[[git相关使用]]

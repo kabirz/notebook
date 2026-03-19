@@ -1,3 +1,11 @@
+---
+title: C 语言 IP 相关操作
+aliases: [inet_addr, IP 地址转换]
+tags: [c, 网络编程, socket]
+created: 2026-03-19
+---
+
+# C 语言 IP 相关操作
 
 ```c
 #include <arpa/inet.h>
@@ -20,7 +28,14 @@ int main(int argc, char *argv[])
         return EXIT_SUCCESS;
 }
 ```
-output
+
+## 输出结果
+
 ```log
 inet_addr: 36353433, , inet_aton: 36353433, inet_network: 33343536, inet_ntoa: 51.52.53.54
 ```
+
+## 相关链接
+
+- [[socket 编程]]
+- [[udp]]

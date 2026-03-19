@@ -1,3 +1,12 @@
+---
+title: Unstructured Markdown 加载器
+aliases: [MarkdownLoader, markdown 解析]
+tags: [python, langchain, markdown]
+created: 2026-03-19
+---
+
+# Unstructured Markdown 加载器
+
 ```python
 
 class UnstructuredMarkdownLoader(UnstructuredFileLoader):
@@ -9,5 +18,4 @@ class UnstructuredMarkdownLoader(UnstructuredFileLoader):
         unstructured_version = tuple([int(x) for x in _unstructured_version.split(".")])
 
         return partition_md(filename=self.file_path, **self.unstructured_kwargs)
-
 ```

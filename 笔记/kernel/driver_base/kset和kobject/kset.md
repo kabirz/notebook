@@ -1,5 +1,14 @@
+---
+title: Linux kset
+aliases: [kset structure]
+tags: [kernel, driver_base, kset, sysfs]
+created: 2026-03-19
+---
+
+# Linux kset
 
 ## 结构体
+
 ```c
 struct kset {
 	struct list_head list;
@@ -7,18 +16,19 @@ struct kset {
 	struct kobject kobj;
 	const struct kset_uevent_ops *uevent_ops;
 } __randomize_layout;
-
 ```
 
 ## 描述
--   list：表示 kset 对象在内核对象链表中的位置，用于管理和操作 kset 对象。
--   list_lock：表示kset的自旋锁，用于包含kset对象的访问。
--   kobj：表示 kset 对象对应的 kobject，包含了管理 kset 对象的各种属性和方法。
--   uevent_ops：表示 kset 的 uevent 操作，用于在 sysfs 文件系统中更新 kset 对象的属性。
+
+- list：表示 kset 对象在内核对象链表中的位置，用于管理和操作 kset 对象。
+- list_lock：表示 kset 的自旋锁，用于包含 kset 对象的访问。
+- kobj：表示 kset 对象对应的 kobject，包含了管理 kset 对象的各种属性和方法。
+- uevent_ops：表示 kset 的 uevent 操作，用于在 sysfs 文件系统中更新 kset 对象的属性。
 
 ## 常用方法
 
 ### 1. 初始化
+
 ```c
 void kset_init(struct kset *k)
 {
@@ -27,7 +37,9 @@ void kset_init(struct kset *k)
 	spin_lock_init(&k->list_lock);
 }
 ```
+
 ### 2. 初始化并注册
+
 ```c
 int kset_register(struct kset *k)
 {
@@ -37,9 +49,11 @@ int kset_register(struct kset *k)
 	return 0;
 }
 // 注销
-void kset_unregister(struct kset *k)；
+void kset_unregister(struct kset *k);
 ```
+
 ### 3. 创建并注册
+
 ```c
 struct kset *kset_create_and_add(const char *name,
 				 const struct kset_uevent_ops *uevent_ops,
@@ -88,15 +102,20 @@ static struct kset *kset_create(const char *name,
 	return kset;
 }
 ```
-### 4. to方法
+
+### 4. to 方法
+
 ```c
 static inline struct kset *to_kset(struct kobject *kobj)
 {
 	return kobj ? container_of(kobj, struct kset, kobj) : NULL;
 }
 ```
-### 5. 查找kobject
-用于根据名字查找kset下的kobject
+
+### 5. 查找 kobject
+
+用于根据名字查找 kset 下的 kobject：
+
 ```c
 struct kobject *kset_find_obj(struct kset *kset, const char *name)
 {
@@ -117,7 +136,8 @@ struct kobject *kset_find_obj(struct kset *kset, const char *name)
 }
 ```
 
-### 6. 全局的kobject
+### 6. 全局的 kobject
+
 ```c
 /* The global /sys/kernel/ kobject for people to chain off of */
 extern struct kobject *kernel_kobj; // kernel/ksysfs.c

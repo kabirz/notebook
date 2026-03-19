@@ -1,3 +1,14 @@
+---
+title: CMake获取所有Target的方法
+aliases: [cmake, target, 构建目标]
+tags: [cmake, 构建工具]
+created: 2026-03-19
+---
+
+# CMake获取所有Target的方法
+
+本文档介绍如何在CMake中递归获取所有构建目标。
+
 ```cmake
 function(get_all_targets out_var current_dir)
 	get_property(targets DIRECTORY ${current_dir} PROPERTY BUILDSYSTEM_TARGETS)
@@ -19,3 +30,5 @@ foreach(_target ${_targets})
 	message("${_target}")
 endforeach()
 ```
+
+> 关联笔记：[[cmake获取所有变量并打印和保存到文件]] | [[cmake设置属性的用法]]

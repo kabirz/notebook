@@ -1,4 +1,14 @@
+---
+title: Linux 总线 (bus_type)
+aliases: [bus_type, bus register]
+tags: [kernel, driver_base, 总线, bus]
+created: 2026-03-19
+---
+
+# Linux 总线 (bus_type)
+
 ## 结构体
+
 ```c
 struct bus_type {
 	const char		*name;
@@ -35,21 +45,22 @@ struct bus_type {
 
 	bool need_parent_lock;
 };
-
 ```
-1. `name`是总线名字
-2. `dev_name` device的父亲
-3. `bus_groups`总线属性组，在总线注册([[#bus register]])时添加
-4. `dev_gropus`设备默认属性组， 在总线添加设备[[#bus_add_device]]时添加
-5. `drv_groups`总线所属驱动默认属性组，在总线添加驱动[[#bus_add_driver]]时添加
-6. `macth`回调函数，在总线bind时调用
-7. `uevent`回调函数，在事件改变时调用
-8. `probe`回调函数，在设备驱动probe的时候调用
-9. `remove`回调函数，在驱动remove的时候调用
 
+1. `name` 是总线名字
+2. `dev_name` device 的父亲
+3. `bus_groups` 总线属性组，在总线注册（[[#bus register]]）时添加
+4. `dev_groups` 设备默认属性组，在总线添加设备 [[#bus_add_device]] 时添加
+5. `drv_groups` 总线所属驱动默认属性组，在总线添加驱动 [[#bus_add_driver]] 时添加
+6. `match` 回调函数，在总线 bind 时调用
+7. `uevent` 回调函数，在事件改变时调用
+8. `probe` 回调函数，在设备驱动 probe 的时候调用
+9. `remove` 回调函数，在驱动 remove 的时候调用
 
 ## bus register
-注册总线
+
+注册总线：
+
 ```c
 int bus_register(struct bus_type *bus)
 {
@@ -89,10 +100,16 @@ int bus_register(struct bus_type *bus)
 	return 0;
 
 }
-// 总线注销
+```
+
+总线注销：
+
+```c
 void bus_unregister(struct bus_type *bus);
 ```
+
 例子：
+
 ```c
 struct bus_type i2c_bus_type = {
 	.name		= "i2c",
@@ -113,15 +130,16 @@ static int __init i2c_init(void)
 
 	return 0;
 }
-
 ```
 
-## 迭代查找和创建属性文件和class基本相同
+## 迭代查找和创建属性文件和 class 基本相同
+
+> 相关笔记：[[base]] | [[class]] | [[device]] | [[driver]]
 
 ## subsys_system_register
 
-
 ## bus_add_device
+
 ```c
 int bus_add_device(struct device *dev)
 {
@@ -140,6 +158,7 @@ int bus_add_device(struct device *dev)
 ```
 
 ## bus_add_driver
+
 ```c
 int bus_add_driver(struct device_driver *drv)
 {
@@ -175,4 +194,8 @@ int bus_add_driver(struct device_driver *drv)
 
 	return 0;
 }
+
+---
+
+> 相关笔记：[[base]] | [[class]] | [[device]] | [[driver]]
 ```

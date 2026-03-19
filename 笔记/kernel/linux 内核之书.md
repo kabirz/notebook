@@ -1,3 +1,11 @@
+---
+title: Linux 内核之书
+tags: [kernel]
+created: 2026-03-19
+---
+
+# Linux 内核之书
+
 [The Linux Kernel Module Programming Guide (sysprog21.github.io)](https://sysprog21.github.io/lkmpg/)
 [Learning operating system development using Linux kernel and Raspberry Pi (github.com)](https://github.com/s-matyukevich/raspberry-pi-os)
 [Introduction · Linux Inside (gitbooks.io)](https://0xax.gitbooks.io/linux-insides/content/)

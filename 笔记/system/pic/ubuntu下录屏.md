@@ -1,4 +1,12 @@
-## 录屏
+---
+title: ubuntu下录屏
+tags: [ubuntu, 录屏, kazam, ffmpeg]
+created: 2024-01-15
+---
+
+# ubuntu下录屏
+
+## 安装kazam
 
 在ubuntu下使用kazam录屏，首先安装kazam
 
@@ -17,6 +25,8 @@ systemctl --user start pulseaudio
 ```
 
 这样kazam就可以工作了
+
+## 使用kazam
 
 打开主界面
 
@@ -61,4 +71,3 @@ ffmpeg -i in.avi -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a copy -movflags +fast
 ```
 
 格式从avi转换到mp4
-

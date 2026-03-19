@@ -1,5 +1,14 @@
+---
+title: 驱动框架的初始化
+aliases: [driver_init]
+tags: [kernel, driver_base, 驱动框架]
+created: 2026-03-19
+---
+
 # 驱动框架的初始化
+
 ## driver_init
+
 ```c
 void __init driver_init(void)
 {
@@ -24,26 +33,36 @@ void __init driver_init(void)
 	container_dev_init();
 }
 ```
-调用流程
-`start_kernel()` -> `arch_call_rest_init()` -> `rest_init()` -> `kernel_init()` -> `kernel_init_freeable()` ->`do_basic_setup()` -> `driver_init()`;
-#### 1. devtmpfs_init
+
+调用流程：
+`start_kernel()` -> `arch_call_rest_init()` -> `rest_init()` -> `kernel_init()` -> `kernel_init_freeable()` -> `do_basic_setup()` -> `driver_init()`
+
+### 1. devtmpfs_init
 
 ### 2. device_init
-device init的操作是
-1. 在sysfs的根目录下创建`devices_ket`，对应目录是(/sys/devices), 这是所有devices的祖宗，所有的devices创建后都会在这里
-2. 在sysfs的根目录下创建`dev_kobj`，对应目录是(/sys/dev),然后在这个目录下创建字符设备(char)和块设备目录(block)
-device相关详情参考[[device]]
+
+device init 的操作是：
+
+1. 在 sysfs 的根目录下创建 `devices_ket`，对应目录是 `/sys/devices`，这是所有 devices 的祖宗，所有的 devices 创建后都会在这里
+2. 在 sysfs 的根目录下创建 `dev_kobj`，对应目录是 `/sys/dev`，然后在这个目录下创建字符设备(char)和块设备目录(block)
+
+device 相关详情参考 [[device]]
+
 ### 3. buses_init
-1. 在sysfs的根目录下创建bus目录`bus_kset`(/sys/bus), `bus_kset`会在[[bus#bus register]]的时候使用到
-2. 在devices目录下创建system目录`system_kset`(/sys/devices/system), 在[[bus#subsys_system_register]]的时候使用到
+
+1. 在 sysfs 的根目录下创建 bus 目录 `bus_kset`（`/sys/bus`），`bus_kset` 会在 [[bus#bus register]] 的时候使用到
+2. 在 devices 目录下创建 system 目录 `system_kset`（`/sys/devices/system`），在 [[bus#subsys_system_register]] 的时候使用到
+
 ### 4. classes_init
- 在sysfs的根目录下创建class目录`class_kset`(/sys/class),  `class_kset`会在[[class#class_register]]的时候使用到
- 更多相关请参考[[class]]
+
+在 sysfs 的根目录下创建 class 目录 `class_kset`（`/sys/class`），`class_kset` 会在 [[class#class_register]] 的时候使用到。
+
+更多相关请参考 [[class]]
 
 ### 5. firmware_init
 
 ### 6. hypervisor_init
 
 ### 7. of_core_init
-### 8. platform_bus_init
 
+### 8. platform_bus_init

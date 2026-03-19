@@ -1,3 +1,11 @@
+---
+title: openvino后端源码分析
+tags: [openvino, 源码分析, backend]
+created: 2024-01-01
+---
+
+# OpenVINO后端源码分析
+
 ### CPU端所有code都放在intel_cpu目录下
 
 所有算法都由通用方法实现，目录支持平台x86/arm/arch64/risc-v, 支持ACL/x86_64/arm64/arm/mlas的加速。

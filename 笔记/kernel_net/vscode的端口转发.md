@@ -1,3 +1,13 @@
+---
+title: VSCode端口转发
+tags: [vscode, 网络, 端口转发]
+created: 2026-03-19
+---
+
+# VSCode端口转发
+
+[[udp调用过程]] | [[网卡]] | [[协议栈博客]] | [[固定ip不同网段设备互联通信]] | [[zephyr net子系统分析之posix]] | [[问答]]
+
 #vscode #端口转发
 
 vscode支持端口自动转发，

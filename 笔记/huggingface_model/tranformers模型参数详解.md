@@ -1,4 +1,10 @@
-## Transformer模型中的input_ids、attention_mask和position_ids详解
+---
+title: Transformers模型参数详解
+tags: [Transformer, input_ids, attention_mask, position_ids]
+created: 2024-01-01
+---
+
+# Transformer模型中的input_ids、attention_mask和position_ids详解
 
 在自然语言处理 (NLP) 中，Transformer模型已经成为一种流行的架构，用于各种任务，例如机器翻译、文本摘要和问答。Transformer模型的核心是注意力机制，它允许模型学习输入序列中不同部分之间的依赖关系。
 

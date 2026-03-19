@@ -1,3 +1,11 @@
+---
+title: vim学习第一篇change
+tags: []
+created: 2026-03-19
+---
+
+# vim学习第一篇change
+
 ## 删除文本的方法
 
 ### 删除一个或者多个字符

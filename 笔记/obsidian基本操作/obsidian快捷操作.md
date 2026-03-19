@@ -1,7 +1,12 @@
 ---
+title: obsidian快捷操作
 aliases: [zhp]
+tags: []
+created: 2026-03-19
 ---
+
 # 快捷键
+
 如下图
 ![[t1.png]]
 
@@ -23,6 +28,7 @@ int main()
 - [ ] oihk 
 
 ### 表格
+
 | 名字 | 年龄 | 性别  |
 | ---- | ---- | ----- |
 | jaon | 34   | man   |

@@ -1,3 +1,11 @@
+---
+title: linux获取个人配置方法
+tags: [linux, yaml, 配置管理]
+created: 2024-01-01
+---
+
+# Linux获取个人配置方法
+
 ```python
 import yaml
 import os

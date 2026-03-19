@@ -1,3 +1,11 @@
+---
+title: bash zsh命令行中感叹号的用法
+aliases: [bash, zsh, history, 感叹号]
+tags: [linux, bash, shell]
+created: 2026-03-19
+---
+
+# bash zsh命令行中感叹号的用法
 
 1. 双感叹号`!!`代表上一条命令
 2. 感叹号加数字`!n`，代表`history`列表里面的第`n`个命令
@@ -11,3 +19,7 @@
 10. 感叹号加命令名称，执行上一条带该命令的命令行
 
 更多的命令请参考[linux命令行中"!"的惊叹用法](https://zhuanlan.zhihu.com/p/53170257)
+
+## 相关链接
+
+[[命令行工具介绍]] [[tmux快捷键]]
